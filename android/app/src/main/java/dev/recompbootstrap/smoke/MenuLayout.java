@@ -1,9 +1,9 @@
 package dev.recompbootstrap.smoke;
 
 /**
- * The numbers of the menu's look (local-analysis/menu-redesign/DESIGN.md, 2026-10-25): colours, text sizes and the geometry of
- * every part on a 1920 x 1080 panel, with the arithmetic that places tabs, rows, the slider bar, the help strip and the alert. Pure
- * Java; MenuScenes draws with these numbers on the phone and the host tests read them.
+ * The launcher's visual system: colours, accessible text sizes and the geometry of every part on a 1920 x 1080 panel, with the
+ * arithmetic that places tabs, rows, the slider bar, the help strip and the alert. Pure Java; MenuScenes draws with these numbers on
+ * the phone and the host tests read them.
  *
  * The geometry is the game's own menu measured in game pixels (g: pixels of its 1920 x 1080 menu; the owner's PC references and the
  * Thor's own capture of the console pause menu) times K = 1.4 panel pixels per g: rows 37 g high on a 40.5 g pitch become 52 on 57,
@@ -12,8 +12,8 @@ package dev.recompbootstrap.smoke;
  * box at its right. The prompts stand in one strip at the frame's bottom right, inside the screen. One face for every text: Nunito
  * Sans (OFL) at weight 400, bundled in assets/fonts (UiKit); its capital height is 0.705 of the size.
  *
- * Frame: the same parts on a panel of another size (the Thor's lower-screen trainer: no header, the strip at the top).
- * LookMetricsTest holds the references' numbers.
+ * Frame: the same parts on a panel of another size (the Thor's lower-screen trainer: no header, the strip at the top). The launcher
+ * keeps its proven touch geometry while using larger type, clearer dark surfaces and a mint selection state.
  */
 final class MenuLayout {
     private MenuLayout() { }
@@ -27,11 +27,12 @@ final class MenuLayout {
     // ---- colours (ARGB) ----
     /** First start (no saved frame yet): a dark colour run. Over the saved, blurred game frame: black at 58 % (42 % of its light). */
     static final int BACKDROP_TOP = 0xFF2B2F2C, BACKDROP_BOTTOM = 0xFF141614, BACKDROP_SHADE = 0x94000000;
-    /** Every bar and block: black at 73 %. */
-    static final int PANEL = 0xBA000000;
-    /** The plate behind the title and the small lines (the console pause menu): black at 22 %. The prompt strip: black at 60 %. */
-    static final int PLATE = 0x38000000, PROMPT_STRIP = 0x99000000;
-    static final int SELECT = 0xFFEFF1EE, SELECT_TEXT = 0xFF000000, SELECT_TEXT_OFF = 0xFF7D7F7C;
+    /** Deep charcoal surfaces keep labels readable over any backdrop without making the screen feel flat black. */
+    static final int PANEL = 0xE51A211E;
+    /** A translucent title plate and a matching, high-contrast action strip. */
+    static final int PLATE = 0xA81A211E, PROMPT_STRIP = 0xD9111714;
+    /** Soft mint selection echoes the green accent and makes the current action unmistakable. */
+    static final int SELECT = 0xFFDDF4DE, SELECT_TEXT = 0xFF102016, SELECT_TEXT_OFF = 0xFF77847A;
     static final int TEXT = 0xFFF0F0F0, TEXT_OFF = 0xFF858785, TEXT_DIM = 0xFFB4B6B3, ARROW_DIM = 0x2BF0F0F0;
     /**
      * The accent (the line on the selected tab, the sliders, progress): the character's colour in the game. Franklin's is measured
@@ -58,8 +59,8 @@ final class MenuLayout {
     // ---- text sizes in panel pixels (Nunito Sans: capital height = 0.705 of the size) ----
     /** Capital height of the face as a part of its size. */
     static final float CAP = 0.705f;
-    static final int TITLE_PX = 50, CAPS_PX = 24, TAB_PX = 28, ROW_PX = 28, HELP_PX = 26, PROMPT_PX = 26, MARK_PX = 21,
-            START_PX = 13, ALERT_TITLE_PX = 100, ALERT_PX = 31, RESTART_PX = 20, DIAGRAM_PX = 24;
+    static final int TITLE_PX = 60, CAPS_PX = 27, TAB_PX = 35, ROW_PX = 34, HELP_PX = 30, PROMPT_PX = 30, MARK_PX = 23,
+            START_PX = 14, ALERT_TITLE_PX = 104, ALERT_PX = 34, RESTART_PX = 22, DIAGRAM_PX = 26;
 
     /**
      * The soft shadow under the texts on the header plate (the title, the small capitals): black at 85 %, moved right and down by

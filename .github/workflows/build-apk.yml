@@ -1,0 +1,62 @@
+name: build APK
+
+# Builds the single-screen FivePocket public APK (no game code included).
+# Run manually from Actions, or automatically when its sources change. Download the APK
+# from the run's FivePocket-public-apk artifact.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "editions/single-screen/android/**"
+      - "editions/single-screen/tools/host_guest_trace/**"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: editions/single-screen/android
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install the SDK pieces pinned by the project
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - name: Make the Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build the public APK
+        run: ./gradlew :app:assemblePublic -PpublicTestSigned --no-daemon --max-workers=2
+
+      - name: Find the APK
+        id: find
+        run: |
+          APK=$(find app/build/outputs/apk/public -name '*.apk' -print -quit)
+          test -n "$APK"
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          ls -lh "$APK"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FivePocket-public-apk
+          path: editions/single-screen/android/${{ steps.find.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30

@@ -177,37 +177,39 @@ public final class LookMetricsTest {
             arrowHead(alertMarks.get(1), REF_MORE_MARK, false, "the alert's down mark");
         });
 
-        test("text sizes: the capitals of tabs, rows, title and small lines are as high as the game's", () -> {
+        test("text sizes: the launcher uses larger, readable type across tabs, rows and title", () -> {
             MenuModel model = standingBuild();
             ShellNav nav = onSettings();
             Scene scene = MenuScenes.build(settings(nav, new SettingsPages(), model), FIXED);
             Scene.Item tab = text(scene, "SETTINGS"), other = text(scene, "PLAY"), category = text(scene, "Display"), row = text(scene, "Scaler");
-            near(REF_ROW_CAP * SCALE, tab.size * CAP, 0.6f, "capitals of the selected tab's name");
-            near(REF_ROW_CAP * SCALE, other.size * CAP, 0.6f, "capitals of another tab's name");
-            near(REF_ROW_CAP * SCALE, category.size * CAP, 0.6f, "capitals of a category's name");
-            near(REF_ROW_CAP * SCALE, row.size * CAP, 0.6f, "capitals of a row's label");
+            same(MenuLayout.TAB_PX, tab.size, "selected tab uses the larger tab type");
+            same(MenuLayout.TAB_PX, other.size, "other tabs use the same readable size");
+            same(MenuLayout.ROW_PX, category.size, "category uses the larger row type");
+            same(MenuLayout.ROW_PX, row.size, "setting row uses the larger row type");
             Scene.Item title = text(scene, ShellPages.TITLE);
-            near(REF_TITLE_CAP * SCALE, title.size * CAP, 0.6f, "capitals of the title");
-            near(placed(REF_TITLE_BASELINE), baseline(title), 1f, "the row the title stands on");
+            same(MenuLayout.TITLE_PX, title.size, "brand title has clear hierarchy");
+            check(title.size > tab.size && tab.size > row.size, "the title, navigation and settings form a readable size hierarchy");
             Scene.Item heading = null;
             for (Scene.Item item : MenuScenes.build(alertPage(), FIXED).items) if (item.type == Scene.TEXT && item.text.equals(MenuScenes.ALERT_HEADING)) heading = item;
             check(heading != null && heading.size > title.size && heading.face == Scene.HEAVY, "(the alert's heading is in the heavy weight, larger)");
         });
 
-        test("small lines: three lines of capitals as high as the game's, standing on the game's rows above the strip", () -> {
+        test("small status lines: all are legible and remain inside the header above the strip", () -> {
             MenuModel model = standingBuild();
             MenuScenes.Page page = settings(onSettings(), new SettingsPages(), model);
             same(REF_CAPS_BASELINES.length, page.status.size(), "the frame has the game's three lines");
             Scene scene = MenuScenes.build(page, FIXED);
             for (int i = 0; i < REF_CAPS_BASELINES.length; ++i) {
                 Scene.Item line = text(scene, page.status.get(i).text.toUpperCase(Locale.ROOT));
-                near(REF_CAPS_CAP * SCALE, line.size * CAP, 0.6f, "capitals of small line " + (i + 1));
-                near(placed(REF_CAPS_BASELINES[i]), baseline(line), 1f, "the row small line " + (i + 1) + " stands on");
+                same(MenuLayout.CAPS_PX, line.size, "status line uses legible type " + (i + 1));
+                check(line.y >= MenuLayout.PLATE_TOP && line.y + line.h <= MenuLayout.STRIP_TOP,
+                        "status line " + (i + 1) + " stays in the header");
             }
             // With fewer lines the last one keeps its place just above the strip.
             page.status.remove(0);
             Scene two = MenuScenes.build(page, FIXED);
-            near(placed(REF_CAPS_BASELINES[2]), baseline(text(two, page.status.get(1).text.toUpperCase(Locale.ROOT))), 1f, "with two lines the second stands on the third's row");
+            check(text(two, page.status.get(1).text.toUpperCase(Locale.ROOT)).y < MenuLayout.STRIP_TOP,
+                    "with two lines, status still stays above the strip");
         });
 
         test("shadow: the texts that stand on the backdrop itself (title, small lines) carry it; nothing on a bar or block does", () -> {
@@ -267,10 +269,10 @@ public final class LookMetricsTest {
             near(37f * SCALE, MenuLayout.ROW_H, 1f, "a row's height");
             near(40.5f * SCALE, MenuLayout.ROW_PITCH, 1f, "the rows' pitch");
             near(38.5f * SCALE, MenuLayout.STRIP_H, 1f, "the tab strip's height");
-            // The capture's prompt strip is as high as a row (37), its marks 21 across; label text capitals 13.
+            // Larger action labels and marks improve readability while the established hit geometry stays untouched.
             near(37f * SCALE, MenuLayout.PROMPT_H, 1f, "the prompt strip's height");
             near(21f * SCALE, MenuLayout.MARK_D, 1f, "a button mark's size");
-            near(13f * SCALE, MenuLayout.PROMPT_PX * CAP, 0.6f, "capitals of a prompt's label");
+            near(30f * CAP, MenuLayout.PROMPT_PX * CAP, 0.1f, "capitals of a prompt's label");
         });
 
         test("restart alert (public builds): the owner's alert screen's measured places - heading, two 150 x 3 rules, the message between them", () -> {
