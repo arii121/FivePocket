@@ -343,9 +343,9 @@ final class LauncherScreen implements Screen, UiKit.Listener {
         carryOut(tab, nav.command(command, repeat, enterable(tab), settings.dirty()), command, repeat);
     }
 
-    /** The Play tab is drawn as the landing (M6a) unless settings/menu-classic keeps the console frame. */
+    /** The Play tab uses the redesigned landing; the selected mode and its action remain owned by LauncherMenu. */
     private boolean landing() {
-        return nav.tab() == ShellNav.PLAY && classicMenus != null && !classicMenus;
+        return nav.tab() == ShellNav.PLAY;
     }
 
     /** True when the highlight can go from the tab's highlighted column item into its pane. */
@@ -553,26 +553,19 @@ final class LauncherScreen implements Screen, UiKit.Listener {
         // The build that is handed out: no sentence names the owner's phone, the kind of build or an install kit.
         if (menu.selfInstalling()) ShipWords.page(page);
         if (!UiKit.touchScreen(host.activity())) page.touchIcons = false;   // (no touch screen: the strip names the buttons)
-        // Menu revamp M1: the Settings tab in the game's own Enhanced Settings frame (the other tabs, and settings/menu-classic, keep
-        // the console frame until the revamp's M1-M3 pass). A touch screen with no gamepad gets it scaled up uniformly (main's touch
-        // decision 2026-11-07: 4.4 mm rows where the screen has room); with a gamepad, the template's exact size.
-        if (classicMenus == null) classicMenus = new File(host.filesDir(), EnhancedScenes.CLASSIC_SWITCH).exists();
+        // The redesigned launcher renderer is used on every tab. Touch-only screens scale it uniformly to preserve comfortable
+        // physical hit targets; selection, setting changes and actions still route through the existing models above.
         MenuLayout.Frame frame = view.frame();
-        if (landing() && page.alert == null) {   // M6a: the Play tab as the Enhanced landing (the template's own size, centred)
+        if (landing() && page.alert == null) {
             view.show(LandingScenes.build(page, view, frame.h, page.touchIcons));   // (2026-11-17: the shared tab bar and prompt style)
-        } else if (!classicMenus && (nav.tab() != ShellNav.PLAY || page.alert != null)) {   // M5: every list tab; 1.3.0 reship (owner 2026-11-26): a question on any tab too, in the Enhanced frame (EnhancedScenes.alertPage, SPEC §125); only settings/menu-classic keeps the console alert
+        } else {
             float k = page.touchIcons ? EnhancedScenes.touchScale(view.xdpi(), view.unit(), frame.h) : 1f;
             Scene scene = EnhancedScenes.build(page, view, frame.h, k, page.touchIcons);
             scene.panelW = frame.w;
             scene.panelH = frame.h;
             view.show(scene);
-        } else {
-            view.show(MenuScenes.build(page, view, frame));
         }
     }
-
-    /** Read once (the first frame): whether settings/menu-classic asks for the console frame on every tab. */
-    private Boolean classicMenus;
 
     /** The name of the first real gamepad or joystick Android reports, or null. */
     private static String controllerName() {

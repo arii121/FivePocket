@@ -19,15 +19,14 @@ final class LandingScenes {
         return EnhancedScenes.t(templatePx);
     }
 
-    static final float BAR_H = t(65.5f), TAB_LEFT = t(52f), TAB_TOP = t(29f), TAB_H = t(19.97f), TAB_PAD = t(12f), TAB_GAP = t(2f);
-    static final float HERO_TOP = BAR_H, HERO_BOTTOM = t(404.5f), TEXT_LEFT = t(51f), TEXT_W = t(323f);
-    static final float TITLE_BASE = t(154f), PARA_BASE = t(174.8f), PARA_PITCH = t(16.4f), TAB_BASE = t(44.8f), HINT_BASE = t(544f);
-    static final float TILE_TOP = t(416f), TILE_W = t(176f), TILE_H = t(99f), TILE_PITCH = t(186.5f), TILE_LEFT = t(51f), FRAME = t(3f);
-    static final float CAPTION_PAD = t(12f), CAPTION_BASE = TILE_TOP + TILE_H - t(11f) + t(0.5f);
-    /** Sizes (template px x 1.875), E-F2: tabs 13.3, title 27.4 (condensed), paragraph and hint 12.8, captions 15.75 (condensed). */
-    static final float TAB_PX = t(13.3f), TITLE_PX = t(27.4f), PARA_PX = t(12.8f), CAPTION_PX = t(15.75f);
+    static final float BAR_H = EnhancedScenes.TABBAR_H;
+    static final float HERO_TOP = BAR_H, HERO_BOTTOM = 570f, TEXT_LEFT = 88f, TEXT_W = 900f;
+    static final float TITLE_BASE = 236f, PARA_BASE = 296f, PARA_PITCH = 38f, HINT_BASE = 946f;
+    static final float TILE_TOP = 618f, TILE_W = 274f, TILE_H = 222f, TILE_PITCH = 294f, TILE_LEFT = 62f, FRAME = 5f;
+    static final float CAPTION_PAD = 24f, CAPTION_BASE = TILE_TOP + TILE_H - 23f;
+    static final float TITLE_PX = 70f, PARA_PX = 30f, CAPTION_PX = 30f;
     static final int PARA_LINES = 9, MAX_TILES = 5, MAX_TILES_LOCKED = 6;
-    static final int BLACK = 0xFF000000, WHITE = 0xFFF0F0F0, GROUND = 0xFF2B2F2C, DIMMED = 0x8C000000;
+    static final int BLACK = 0xFF0B110E, WHITE = 0xFFF4F7F5, GROUND = 0xFF1B2921, DIMMED = 0x9E0B110E;
 
     static Scene build(MenuScenes.Page page, Scene.Measure measure) {
         return build(page, measure, MenuLayout.H, false);

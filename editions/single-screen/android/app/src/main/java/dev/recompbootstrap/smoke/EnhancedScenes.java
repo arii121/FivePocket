@@ -28,33 +28,26 @@ final class EnhancedScenes {
     }
 
     // ---------------------------------------------------------------------------------------------- geometry (design px)
-    static final float FRAME_LEFT = t(166f), FRAME_W = 0.678f * MenuLayout.W, FRAME_RIGHT = FRAME_LEFT + FRAME_W;
-    static final float ACCENT_TOP = t(92.6f), ACCENT_H = t(3.9f);
-    static final float HEADER_TOP = ACCENT_TOP + ACCENT_H, HEADER_H = t(20.7f);
-    static final float BODY_TOP = t(128f), PITCH = t(21.55f), BAR = t(20f), GAP = PITCH - BAR;
-    static final float COLUMN_W = t(230f), PANE_LEFT = FRAME_LEFT + t(232f), PANE_W = FRAME_RIGHT - PANE_LEFT;
+    static final float FRAME_LEFT = 80f, FRAME_W = 1760f, FRAME_RIGHT = FRAME_LEFT + FRAME_W;
+    static final float ACCENT_TOP = 142f, ACCENT_H = 8f;
+    static final float HEADER_TOP = ACCENT_TOP + ACCENT_H, HEADER_H = 76f;
+    static final float BODY_TOP = 250f, PITCH = 64f, BAR = 56f, GAP = PITCH - BAR;
+    static final float COLUMN_W = 520f, PANE_LEFT = FRAME_LEFT + COLUMN_W + 24f, PANE_W = FRAME_RIGHT - PANE_LEFT;
     /** The status block's slots and its text lines' pitch; the description box's line pitch; its most lines. */
     static final int STATUS_SLOTS = 2;
-    static final float STATUS_LINE = t(14f), DESC_LINE = t(15f);
+    static final float STATUS_LINE = 46f, DESC_LINE = 48f;
     static final int DESC_LINES = 3;
-    /** The last slot the pane's rows may take (the template's rows end at slot 15, its scroll row is 16, its description 17). */
-    static final int LAST_ROW_SLOT = 15;
-    static final float COLUMN_PAD = t(5.5f), LABEL_PAD = t(5.8f), VALUE_PAD = t(6.7f);
-    /** The header's text stands 2 right of the frame's centre (515 against 513 in both templates). */
-    static final float HEADER_TEXT_DX = t(2f);
-    /** The value's arrows on the highlighted row: 4 x 7, a 1.3 stroke, the right one ending 7.1 from the pane's edge (M2 re-measure). */
-    static final float ARROW_W = t(4f), ARROW_H = t(7f), ARROW_T = t(1.3f), ARROW_PAD = t(7.1f), ARROW_GAP = t(3.75f);
-    /** The bars: 100 x 4.75; a slider's right end 7 from the pane's edge, the status bar's 6. */
-    static final float SLIDER_W = t(100f), SLIDER_H = t(4.75f), SLIDER_PAD = t(7f), STATUS_BAR_PAD = t(6f);
-    /** The scroll row's two chevrons: each 9 x 5 with a 2 stroke, 2 apart, centred on the pane. */
-    static final float SCROLL_W = t(9f), SCROLL_H = t(5f), SCROLL_T = t(1.9f), SCROLL_GAP = t(2.5f);
-    /** The prompt chip: right edge 1008, top 548, 19 high; 15.25 x 15.25 key boxes (M2 re-measure, fractional); label to box 3.3, between prompts 14.4, left pad 6 (M2: from the label origins in the disc face). */
-    static final float CHIP_RIGHT = t(1008f), CHIP_TOP = t(548f), CHIP_H = t(19f), CHIP_PAD_LEFT = t(6f), CHIP_PAD_RIGHT = t(8f);
-    static final float KEY = t(15.25f), KEY_GAP = t(3.3f), PROMPT_SPACE = t(14.4f), KEY_WIDE_PAD = t(3f);
-    /** A chip's touch rectangle reaches 0.02 H above and below it (SPEC §3.7). */
-    static final float CHIP_TOUCH = 0.02f * MenuLayout.H;
-    /** Text sizes (Nunito Sans, cap height 0.705 em) for the measured cap heights: rows 7.3, header 6.7, key letters 7. */
-    static final int ROW_PX = 19, HEADER_PX = 18, KEY_PX = 17;
+    /** Keep the visible list short enough for comfortable touch targets and a readable description. */
+    static final int LAST_ROW_SLOT = 7;
+    static final float COLUMN_PAD = 24f, LABEL_PAD = 24f, VALUE_PAD = 24f;
+    static final float HEADER_TEXT_DX = 42f;
+    static final float ARROW_W = 18f, ARROW_H = 28f, ARROW_T = 4f, ARROW_PAD = 18f, ARROW_GAP = 12f;
+    static final float SLIDER_W = 300f, SLIDER_H = 14f, SLIDER_PAD = 20f, STATUS_BAR_PAD = 20f;
+    static final float SCROLL_W = 34f, SCROLL_H = 20f, SCROLL_T = 4f, SCROLL_GAP = 6f;
+    static final float CHIP_RIGHT = FRAME_RIGHT, CHIP_TOP = 1014f, CHIP_H = 50f, CHIP_PAD_LEFT = 20f, CHIP_PAD_RIGHT = 22f;
+    static final float KEY = 36f, KEY_GAP = 12f, PROMPT_SPACE = 28f, KEY_WIDE_PAD = 8f;
+    static final float CHIP_TOUCH = 24f;
+    static final int ROW_PX = 44, HEADER_PX = 48, KEY_PX = 28;
     /**
      * M2, the game's own face (Chalet London from the player's disc; E-F1, menu-revamp/M2-NOTES.md): every list text of the template
      * at 10.36 px (13 labels, a 391 px description line and the header within 1 px), the chip's labels at 9.61 px; times 1.875. The
@@ -62,8 +55,8 @@ final class EnhancedScenes {
      * chip, 14.6 of the 20.7 header. The painter centres a text on its ascent and descent (Chalet: 245 and 64 of 256), so each kind's
      * box moves by the difference.
      */
-    static final float GAME_PX = t(10.36f), GAME_CHIP_PX = t(9.61f);
-    static final float GAME_ROW_SHIFT = t(0.45f), GAME_COLUMN_SHIFT = t(0.12f), GAME_CHIP_SHIFT = t(-0.12f), GAME_HEADER_SHIFT = t(0.59f);
+    static final float GAME_PX = 46f, GAME_CHIP_PX = 28f;
+    static final float GAME_ROW_SHIFT = 0f, GAME_COLUMN_SHIFT = 0f, GAME_CHIP_SHIFT = 0f, GAME_HEADER_SHIFT = 0f;
 
     /** The face and sizes of one build: the disc's face when the painter has it, else the bundled Nunito Sans (M1's sizes). */
     static final class Type {
@@ -91,12 +84,12 @@ final class EnhancedScenes {
     }
 
     // ---------------------------------------------------------------------------------------------- colours
-    static final int ACCENT = 0xFF2D6EB9, HEADER = 0xFFF0F0F0, HEADER_TEXT = 0xFF000000;
-    /** HUD_COLOUR_INGAME_BG: black at 186 / 255 (the measured 0.27 transmission). */
-    static final int PANEL = 0xBA000000;
-    static final int TEXT = 0xFFF0F0F0, TEXT_OFF = 0xFF5D5D5D, SELECT = 0xFFF0F0F0, SELECT_TEXT = 0xFF000000, SELECT_TEXT_OFF = 0x73000000;
-    static final int SLIDER_FILL = 0xFF2D6EB9, SLIDER_TRACK = 0xFF22344B, STATUS_FILL = 0xFF72CC72, STATUS_TRACK = 0xFF4E584B;
-    static final int CHIP = 0xB8000000, KEY_BOX = 0xFFF4F4F4, KEY_TEXT = 0xFF000000, FAINT = 0x40F0F0F0, FAINT_ON_SELECT = 0x33000000;
+    static final int ACCENT = 0xFF91E7B1, HEADER = 0xFF18221D, HEADER_TEXT = 0xFFF5F8F6;
+    static final int PANEL = 0xFF18221D;
+    static final int TEXT = 0xFFF4F7F5, TEXT_OFF = 0xFF8D9992, SELECT = 0xFF294A37, SELECT_TEXT = 0xFFF4FFF7,
+            SELECT_TEXT_OFF = 0xFFA6B8AC;
+    static final int SLIDER_FILL = 0xFF91E7B1, SLIDER_TRACK = 0xFF33473A, STATUS_FILL = 0xFF91E7B1, STATUS_TRACK = 0xFF33473A;
+    static final int CHIP = 0xFF1A2520, KEY_BOX = 0xFFB8F3CD, KEY_TEXT = 0xFF102017, FAINT = 0x66F4F7F5, FAINT_ON_SELECT = 0x66F4FFF7;
     static final String RESTART_NOTE = "This setting applies the next time the game starts.";
     /** The fallback while the revamp is checked: this file under the app's files folder keeps the console frame on every tab. */
     static final String CLASSIC_SWITCH = "settings/menu-classic";
@@ -187,7 +180,8 @@ final class EnhancedScenes {
         prompts(scene, prompts, touchIcons, measure);
         int statusItems = scene.items.size(), statusHits = scene.hits.size();
         status(scene, page, prompts, measure);
-        scene.contentKey = page.tab + "/" + page.columnSelected + "/" + (page.text != null);
+        String selectedValue = page.rowFocused >= 0 && page.rowFocused < page.rows.size() ? page.rows.get(page.rowFocused).value : "";
+        scene.contentKey = page.tab + "/" + page.columnSelected + "/" + page.rowFocused + "/" + selectedValue + "/" + (page.text != null);
         if (k != 1f || panelH != MenuLayout.H) place(scene, panelH, k, chipItems, statusItems, chipHits, statusHits);
         // (2026-11-09) the top tab bar after place(): it is the panel's own top edge, never scaled; touchScale keeps the frame below it.
         // (This edition has no in-game 360 pause frame: every Enhanced page is a launcher page.)
@@ -241,28 +235,27 @@ final class EnhancedScenes {
         return name == null ? "" : name.toUpperCase(Locale.ROOT);
     }
 
-    // 2026-11-09 (lead, owner on the touch screens: from Settings there was no way back to PLAY by touch): the launcher's top tab bar on
-    // every tab page, visible and tappable - a tap on a tab switches to it at once (ShellNav.tapTab), as the GTA pause menu's tabs. The
-    // landing's bar (LandingScenes: same geometry and faces), above the frame: the bar ends at TABBAR_H, the frame's accent starts lower.
-    static final float TABBAR_H = t(65.5f), TABBAR_LEFT = t(52f), TABBAR_TOP = t(29f), TABBAR_TAB_H = t(19.97f), TABBAR_PAD = t(12f),
-            TABBAR_GAP = t(2f), TABBAR_BASE = t(44.8f), TABBAR_PX = t(13.3f);
-    static final int TABBAR_GROUND = 0xFF000000, TABBAR_LIT = 0xFFF0F0F0;
+    static final float TABBAR_H = 112f, TABBAR_LEFT = 570f, TABBAR_TOP = 18f, TABBAR_TAB_H = 76f, TABBAR_PAD = 18f,
+            TABBAR_GAP = 14f, TABBAR_BASE = 66f, TABBAR_PX = 34f;
+    static final int TABBAR_GROUND = 0xFF0B110E, TABBAR_LIT = 0xFFB8F3CD;
 
     static void tabBar(Scene scene, MenuScenes.Page page, Scene.Measure measure) {
-        boolean game = measure.gameFont();
-        int face = game ? Scene.GAME : Scene.REGULAR;
-        float half = game ? (245f - 64f) / 512f : (1.011f - 0.353f) / 2f, h = TABBAR_PX * 1.3f;
         scene.rect(0, 0, MenuLayout.W, TABBAR_H, TABBAR_GROUND);
-        float x = TABBAR_LEFT;
+        scene.round(68f, 24f, 64f, 64f, 20f, ACCENT);
+        scene.text("F", 68f, 24f, 64f, 64f, 40, Scene.BOLD, Scene.CENTER, 0xFF102017);
+        scene.text("FivePocket", 152f, 22f, 350f, 68f, 42, Scene.BOLD, Scene.LEFT, TEXT);
+        float usable = MenuLayout.W - TABBAR_LEFT - 64f - (page.tabs.length - 1) * TABBAR_GAP;
+        float tabW = page.tabs.length > 0 ? usable / page.tabs.length : 0f;
         for (int i = 0; i < page.tabs.length; ++i) {
             String name = page.tabs[i].toUpperCase(Locale.ROOT);
-            float w = measure.width(name, TABBAR_PX, face) + 2 * TABBAR_PAD;
+            float x = TABBAR_LEFT + i * (tabW + TABBAR_GAP);
             boolean active = i == page.tab;
-            if (active) scene.rect(x, TABBAR_TOP, w, TABBAR_TAB_H, TABBAR_LIT);
-            scene.textExact(name, x, TABBAR_BASE - half * TABBAR_PX - h / 2f, w, h, TABBAR_PX, face, Scene.CENTER, active ? TABBAR_GROUND : TABBAR_LIT);
-            scene.hit(x, 0, w, TABBAR_H, MenuLayout.HIT_TAB + i);
-            x += w + TABBAR_GAP;
+            scene.round(x, TABBAR_TOP, tabW, TABBAR_TAB_H, 20f, active ? TABBAR_LIT : 0xFF17211C);
+            scene.text(Scene.fit(name, TABBAR_PX, Scene.BOLD, tabW - 28f, measure), x + 14f, TABBAR_TOP, tabW - 28f,
+                    TABBAR_TAB_H, Math.round(TABBAR_PX), Scene.BOLD, Scene.CENTER, active ? 0xFF102017 : TEXT);
+            scene.hit(x, 0, tabW, TABBAR_H, MenuLayout.HIT_TAB + i);
         }
+        scene.rect(0, TABBAR_H - 2f, MenuLayout.W, 2f, 0xFF26332C);
     }
 
     private static void header(Scene scene, MenuScenes.Page page, Scene.Measure measure) {
