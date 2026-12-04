@@ -43,7 +43,8 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build the public APK
-        run: ./gradlew :app:assemblePublic -PpublicTestSigned --no-daemon --max-workers=2
+        # This checkout omits the optional pinned Turnip driver binary; use the documented Qualcomm-driver fallback.
+        run: ./gradlew :app:assemblePublic -PpublicTestSigned -PturnipPublic=false --no-daemon --max-workers=2
 
       - name: Find the APK
         id: find
